@@ -7,9 +7,9 @@
   gap: 0.5rem;
   padding: 1rem;
   margin: 1rem auto;
-  width: min(1100px, calc(100% - 1rem));
-  background: var(--bg-navbar);
-  backdrop-filter: blur(12px);
+  width: 95%;
+  background: transparent;
+  backdrop-filter: blur(24px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -75,12 +75,13 @@
   transform: scale(110%);
 }
 
-@media (min-width: 500px) {
+@media (min-width: 576px) {
   .title {
     display: block;
     font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--accent);
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--primary-color);
     letter-spacing: -0.5px;
   }
 
@@ -98,7 +99,7 @@
 @media (min-width: 768px) {
   .nav {
     padding: 1rem 2rem;
-    width: min(1100px, calc(100% - 2rem));
+    width: 95%;
   }
 
   .title {
