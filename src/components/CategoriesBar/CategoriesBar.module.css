@@ -1,0 +1,118 @@
+.sidebar {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color-secondary);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mobileHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobileHeader h2 {
+  font-size: 1.1rem;
+}
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color-secondary);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.dropdownButton:hover,
+.dropdownButton:focus-visible {
+  border-color: rgba(99, 102, 241, 0.25);
+  background: var(--accent-soft);
+}
+
+.icon {
+  transition: transform 0.25s ease;
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
+
+  pointer-events: none;
+}
+
+.open {
+  max-height: 500px;
+
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  margin-top: 1rem;
+}
+
+.categoryList a {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: var(--transition-all);
+}
+
+.categoryList a:hover,
+.categoryList a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.categoryList .active {
+  background: var(--accent);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 992px) {
+  .sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    padding: 1.5rem;
+  }
+
+  .mobileHeader {
+    margin-bottom: 1rem;
+  }
+
+  .dropdownButton {
+    display: none;
+  }
+
+  .categoryList {
+    max-height: unset;
+    opacity: 1;
+    transform: none;
+    overflow: visible;
+    pointer-events: auto;
+  }
+}

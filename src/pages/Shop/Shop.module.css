@@ -1,0 +1,28 @@
+.shop {
+  display: grid;
+  gap: 1.5rem;
+
+  padding: 1rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .shop {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .shop {
+    grid-template-columns: 260px 1fr;
+
+    gap: 2rem;
+
+    padding: 2rem;
+  }
+}

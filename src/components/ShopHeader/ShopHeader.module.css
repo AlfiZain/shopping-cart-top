@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  padding: 1.25rem;
+
+  border-radius: var(--radius-lg);
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color-secondary);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.header h1 {
+  text-transform: capitalize;
+
+  font-size: 1.5rem;
+}
+
+.header p {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 1.5rem 2rem;
+  }
+}
