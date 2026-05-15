@@ -1,0 +1,146 @@
+.cartItem {
+  display: flex;
+  gap: 1.5rem;
+
+  padding: 1.25rem;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color-secondary);
+
+  border-radius: var(--radius-lg);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow-sm);
+
+  transition: var(--transition-all);
+}
+
+.cartItem:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.imageWrapper {
+  width: 140px;
+  height: 140px;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-md);
+
+  flex-shrink: 0;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.itemInfo {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 1rem;
+}
+
+.itemInfo h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.itemInfo p {
+  color: var(--text-secondary);
+
+  text-transform: capitalize;
+}
+
+.itemBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 1rem;
+}
+
+.quantityControl {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  background: rgba(255, 255, 255, 0.5);
+
+  padding: 0.4rem;
+
+  border-radius: 999px;
+}
+
+.quantityControl button {
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: white;
+
+  cursor: pointer;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  transition: var(--transition-all);
+}
+
+.quantityControl button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.quantityControl span {
+  min-width: 24px;
+
+  text-align: center;
+
+  font-weight: 600;
+}
+
+.priceInfo {
+  text-align: right;
+}
+
+.priceInfo p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.priceInfo h3 {
+  font-size: 1.25rem;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .cartItem {
+    flex-direction: column;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    height: 240px;
+  }
+
+  .itemBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .priceInfo {
+    text-align: left;
+  }
+}
