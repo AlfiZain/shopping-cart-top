@@ -1,10 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
 
 import styles from './Shop.module.css';
-import dummyProducts from './dummyProducts';
 import CategoriesBar from '../../components/CategoriesBar/CategoriesBar';
 import ShopHeader from '../../components/ShopHeader/ShopHeader';
 import ProductsGrid from '../../components/ProductsGrid/ProductsGrid';
+import { useEffect, useState } from 'react';
+import { getProducts } from '../../api/products';
 
 const categories = [
   { name: 'Electronics', href: 'electronics' },
@@ -15,12 +16,26 @@ const categories = [
 
 export default function Shop() {
   const [searchParams] = useSearchParams();
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    loadProducts();
+  }, []);
 
   const activeCategory = searchParams.get('category');
 
   const filteredProducts = activeCategory
-    ? dummyProducts.filter((product) => product.category === activeCategory)
-    : dummyProducts;
+    ? products.filter((product) => product.category === activeCategory)
+    : products;
 
   return (
     <main className={styles.shop}>
