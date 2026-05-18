@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom';
 
 import styles from './CheckoutSuccess.module.css';
+import useCartContext from '../../hooks/useCartContext';
+import { useEffect } from 'react';
+import { CART_CLEAR_CART } from '../../constants/cartConstants';
 
 export default function CheckoutSuccess() {
+  const { dispatch } = useCartContext();
+
+  useEffect(() => {
+    dispatch({ type: CART_CLEAR_CART });
+  }, [dispatch]);
+
   return (
     <main className={styles.successPage}>
       <section className={styles.successCard}>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styles from './OrderSummary.module.css';
 
-export default function OrderSummary({ total, totalItems }) {
+export default function OrderSummary({ total }) {
   return (
     <aside className={styles.summarySection}>
       <div className={styles.summaryCard}>
@@ -9,7 +9,7 @@ export default function OrderSummary({ total, totalItems }) {
 
         <div className={styles.summaryRow}>
           <span>Items</span>
-          <span>{totalItems}</span>
+          <span>${total.toFixed(2)}</span>
         </div>
 
         <div className={styles.summaryRow}>

@@ -1,8 +1,16 @@
 import { Link, NavLink } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import styles from './Navbar.module.css';
+import useCartContext from '../../hooks/useCartContext';
 
 export default function Navbar() {
+  const { cart } = useCartContext();
+
+  const cartCount = cart.products.reduce(
+    (total, product) => total + product.quantity,
+    0,
+  );
+
   return (
     <nav className={styles.nav}>
       <h1 className={styles.title}>FakeStore</h1>
@@ -33,8 +41,10 @@ export default function Navbar() {
         </li>
       </ul>
 
-      <Link to="/cart">
+      <Link to="/cart" className={styles.cartWrapper}>
         <ShoppingCart className={styles.cart} />
+
+        {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
       </Link>
     </nav>
   );

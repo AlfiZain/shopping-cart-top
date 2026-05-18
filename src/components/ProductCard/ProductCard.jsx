@@ -1,6 +1,13 @@
+import { CART_ADD_PRODUCT } from '../../constants/cartConstants';
+import useCartContext from '../../hooks/useCartContext';
+import QuantityControl from '../QuantityControl/QuantityControl';
 import styles from './ProductCard.module.css';
 
 export default function ProductCard({ product }) {
+  const { cart, dispatch } = useCartContext();
+
+  const currentProduct = cart.products.find((p) => p.id === product.id);
+
   return (
     <article className={styles.card}>
       <div className={styles.imageWrapper}>
@@ -15,7 +22,17 @@ export default function ProductCard({ product }) {
         <div className={styles.footer}>
           <strong>${product.price}</strong>
 
-          <button>Add to Cart</button>
+          {currentProduct?.quantity > 0 ? (
+            <QuantityControl item={currentProduct} />
+          ) : (
+            <button
+              className={styles.addCartButton}
+              onClick={() =>
+                dispatch({ type: CART_ADD_PRODUCT, payload: product })
+              }>
+              Add to Cart
+            </button>
+          )}
         </div>
       </div>
     </article>

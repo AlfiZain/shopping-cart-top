@@ -48,7 +48,7 @@ const features = [
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero />
 
       <section className={styles.section}>
@@ -82,6 +82,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-    </>
+    </main>
   );
 }

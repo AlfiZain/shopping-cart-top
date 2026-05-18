@@ -1,3 +1,4 @@
+import QuantityControl from '../QuantityControl/QuantityControl';
 import styles from './CartItem.module.css';
 
 function CartItem({ item }) {
@@ -15,13 +16,7 @@ function CartItem({ item }) {
         </div>
 
         <div className={styles.itemBottom}>
-          <div className={styles.quantityControl}>
-            <button>-</button>
-
-            <span>{item.quantity}</span>
-
-            <button>+</button>
-          </div>
+          <QuantityControl item={item} />
 
           <div className={styles.priceInfo}>
             <p>

@@ -62,6 +62,36 @@
   background: var(--accent-hover);
 }
 
+.cartWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+
+  border-radius: 999px;
+
+  background: var(--danger);
+  color: var(--accent-soft);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .cart {
   width: 16px;
   height: auto;

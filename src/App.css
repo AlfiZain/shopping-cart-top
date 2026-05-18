@@ -84,6 +84,9 @@ h6 {
   --accent-hover: #4f46e5;
   --accent-soft: #eef2ff;
 
+  --danger: #dc2626;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+
   --text-primary: #111827;
   --text-secondary: #6b7280;
 

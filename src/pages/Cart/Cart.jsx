@@ -2,28 +2,31 @@ import styles from './Cart.module.css';
 
 import CartItem from '../../components/CartItem/CartItem';
 import OrderSummary from '../../components/OrderSummary/OrderSummary';
-import dummyProducts from '../Shop/dummyProducts';
-
-const cartItems = [
-  {
-    ...dummyProducts[0],
-    quantity: 2,
-  },
-  {
-    ...dummyProducts[2],
-    quantity: 1,
-  },
-  {
-    ...dummyProducts[4],
-    quantity: 3,
-  },
-];
+import useCartContext from '../../hooks/useCartContext';
+import { CART_CLEAR_CART } from '../../constants/cartConstants';
+import { Link } from 'react-router-dom';
 
 export default function CartPage() {
-  const subtotal = cartItems.reduce(
+  const { cart, dispatch } = useCartContext();
+
+  const subtotal = cart.products.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
   );
+
+  const totalItems = cart.products.reduce(
+    (total, product) => total + product.quantity,
+    0,
+  );
+
+  if (totalItems < 1) {
+    return (
+      <main className={styles.emptyCart}>
+        <h2>Your Cart is Empty</h2>
+        <Link to="/shop">Browse Products</Link>
+      </main>
+    );
+  }
 
   return (
     <main className={styles.cartPage}>
@@ -31,17 +34,21 @@ export default function CartPage() {
         <div className={styles.cartHeader}>
           <h1>Your Cart</h1>
 
-          <button className={styles.clearButton}>Clear Cart</button>
+          <button
+            className={styles.clearButton}
+            onClick={() => dispatch({ type: CART_CLEAR_CART })}>
+            Clear Cart
+          </button>
         </div>
 
         <div className={styles.cartItems}>
-          {cartItems.map((item) => (
+          {cart.products.map((item) => (
             <CartItem key={item.id} item={item} />
           ))}
         </div>
       </section>
 
-      <OrderSummary total={subtotal} totalItems={cartItems.length} />
+      <OrderSummary total={subtotal} />
     </main>
   );
 }

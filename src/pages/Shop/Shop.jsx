@@ -23,7 +23,7 @@ export default function Shop() {
     : dummyProducts;
 
   return (
-    <section className={styles.shop}>
+    <main className={styles.shop}>
       <CategoriesBar categories={categories} activeCategory={activeCategory} />
 
       <div className={styles.content}>
@@ -34,6 +34,6 @@ export default function Shop() {
 
         <ProductsGrid products={filteredProducts} />
       </div>
-    </section>
+    </main>
   );
 }
