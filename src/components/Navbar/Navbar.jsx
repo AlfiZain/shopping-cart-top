@@ -41,10 +41,17 @@ export default function Navbar() {
         </li>
       </ul>
 
-      <Link to="/cart" className={styles.cartWrapper}>
+      <Link
+        to="/cart"
+        className={styles.cartWrapper}
+        aria-label="Shopping cart">
         <ShoppingCart className={styles.cart} />
 
-        {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
+        {cartCount > 0 && (
+          <span className={styles.badge} aria-label="Cart item count">
+            {cartCount}
+          </span>
+        )}
       </Link>
     </nav>
   );
