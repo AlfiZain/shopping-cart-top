@@ -6,6 +6,9 @@ import ShopHeader from '../../components/ShopHeader/ShopHeader';
 import ProductsGrid from '../../components/ProductsGrid/ProductsGrid';
 import { useEffect, useState } from 'react';
 import { getProducts } from '../../api/products';
+import ProductsGridSkeleton from '../../components/ProductsGrid/ProductsGridSkeleton';
+import ErrorState from '../../components/ErrorState/ErrorState';
+import EmptyState from '../../components/EmptyState/EmptyState';
 
 const categories = [
   { name: 'Electronics', href: 'electronics' },
@@ -17,18 +20,30 @@ const categories = [
 export default function Shop() {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  async function loadProducts() {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      const data = await getProducts();
+      setProducts(data);
+    } catch (error) {
+      console.error(error);
+      setError('Failed to get product data');
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   useEffect(() => {
-    async function loadProducts() {
-      try {
-        const data = await getProducts();
-        setProducts(data);
-      } catch (error) {
-        console.error(error);
-      }
+    async function fetchProducts() {
+      await loadProducts();
     }
 
-    loadProducts();
+    fetchProducts();
   }, []);
 
   const activeCategory = searchParams.get('category');
@@ -47,7 +62,19 @@ export default function Shop() {
           totalProducts={filteredProducts.length}
         />
 
-        <ProductsGrid products={filteredProducts} />
+        {isLoading ? (
+          <ProductsGridSkeleton />
+        ) : error ? (
+          <ErrorState message={error} onRetry={loadProducts} />
+        ) : filteredProducts.length === 0 ? (
+          <EmptyState
+            icon="📦"
+            title="No products found"
+            description="Try selecting another category."
+          />
+        ) : (
+          <ProductsGrid products={filteredProducts} />
+        )}
       </div>
     </main>
   );
