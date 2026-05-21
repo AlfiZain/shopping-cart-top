@@ -1,0 +1,46 @@
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 2rem;
+
+  border: 1px solid var(--danger-soft);
+  border-radius: var(--radius-md);
+
+  background: var(--danger-soft);
+
+  text-align: center;
+}
+
+.message {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.retryButton {
+  border: none;
+  border-radius: 999px;
+
+  padding: 0.75rem 1.5rem;
+
+  background: var(--accent);
+  color: white;
+
+  font: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition-all);
+}
+
+.retryButton:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.retryButton:active {
+  transform: translateY(0);
+}
