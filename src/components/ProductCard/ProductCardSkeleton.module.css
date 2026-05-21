@@ -1,0 +1,95 @@
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color-secondary);
+
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-sm);
+}
+
+.skeletonImage,
+.skeletonCategory,
+.skeletonTitle,
+.skeletonPrice,
+.skeletonAction {
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  border-radius: 0;
+}
+
+.skeletonContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  padding: 1rem;
+}
+
+.skeletonCategory {
+  width: 35%;
+  height: 20px;
+}
+
+.skeletonTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeletonTitle {
+  height: 16px;
+}
+
+.skeletonTitle:first-child {
+  width: 90%;
+}
+
+.skeletonTitle:last-child {
+  width: 70%;
+}
+
+.skeletonFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 1rem 1rem;
+}
+
+.skeletonPrice {
+  width: 30%;
+  height: 24px;
+}
+
+.skeletonAction {
+  width: 35%;
+  height: 40px;
+  border-radius: 999;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
