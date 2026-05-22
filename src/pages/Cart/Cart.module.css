@@ -1,31 +1,12 @@
 .emptyCart {
-  width: min(1200px, 92%);
-  height: calc(100svh - 200px);
-  margin: auto;
+  width: 95%;
+  margin: 3rem auto auto auto;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-}
-
-.emptyCart h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-}
-
-.emptyCart a {
-  text-decoration: none;
-  color: var(--accent-soft);
-  padding: 0.75rem;
-  border-radius: var(--radius-md);
-  background-color: var(--accent);
-  transition: var(--transition-all);
-}
-
-.emptyCart a:hover {
-  background-color: var(--accent-hover);
 }
 
 .cartPage {

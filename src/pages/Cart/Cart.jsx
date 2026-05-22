@@ -4,7 +4,7 @@ import CartItem from '../../components/CartItem/CartItem';
 import OrderSummary from '../../components/OrderSummary/OrderSummary';
 import useCartContext from '../../hooks/useCartContext';
 import { CART_CLEAR_CART } from '../../constants/cartConstants';
-import { Link } from 'react-router-dom';
+import EmptyState from '../../components/EmptyState/EmptyState';
 
 export default function CartPage() {
   const { cart, dispatch } = useCartContext();
@@ -19,11 +19,15 @@ export default function CartPage() {
     0,
   );
 
-  if (totalItems < 1) {
+  if (totalItems === 0) {
     return (
       <main className={styles.emptyCart}>
-        <h2>Your Cart is Empty</h2>
-        <Link to="/shop">Browse Products</Link>
+        <EmptyState
+          icon="🛒"
+          title="Your Cart is Empty"
+          href="/shop"
+          linkText="Browse Products"
+        />
       </main>
     );
   }
