@@ -3,11 +3,13 @@ import Home from '../pages/Home/Home';
 import Shop from '../pages/Shop/Shop';
 import Cart from '../pages/Cart/Cart';
 import CheckoutSuccess from '../pages/CheckoutSuccess/CheckoutSuccess';
+import NotFound from '../pages/NotFound/NotFound';
 
 export const routes = [
   {
     path: '/',
     element: <App />,
+    errorElement: <NotFound />,
     children: [
       {
         index: true,
